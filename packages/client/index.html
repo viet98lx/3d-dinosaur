@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dino 3D</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #f4ecd8;
+        font-family: system-ui, sans-serif;
+      }
+      #game {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      #status {
+        position: fixed;
+        top: 12px;
+        right: 12px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 13px;
+        color: #fff;
+        background: #888;
+      }
+      #status[data-state='online'] {
+        background: #2e7d32;
+      }
+      #status[data-state='offline'] {
+        background: #b23b3b;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="status" data-state="connecting">Connecting…</div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
