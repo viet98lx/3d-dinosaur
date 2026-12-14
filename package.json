@@ -1,0 +1,36 @@
+{
+  "name": "3d-dinosaur",
+  "private": true,
+  "version": "0.1.0",
+  "description": "3D multiplayer dinosaur runner that also plays offline in the browser",
+  "type": "module",
+  "workspaces": [
+    "packages/shared",
+    "packages/server",
+    "packages/client"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "npm run build -w @dino/shared && concurrently -n server,client -c blue,green \"npm run dev -w @dino/server\" \"npm run dev -w @dino/client\"",
+    "build": "npm run build -w @dino/shared && npm run build -w @dino/server && npm run build -w @dino/client",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "npm run build -w @dino/shared && npm run typecheck --workspaces",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@vitest/coverage-v8": "^2.1.8",
+    "concurrently": "^9.1.0",
+    "eslint": "^9.17.0",
+    "eslint-config-prettier": "^9.1.0",
+    "globals": "^15.14.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.1",
+    "vitest": "^2.1.8"
+  }
+}
